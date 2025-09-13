@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: litfish
+  profiles:
+    active: usage_message
+  rabbitmq:
+    port: 5672
+    host: localhost
+    username: guest
+    password: guest
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        namespace: public
+        group: DEFAULT_GROUP
+      config:
+        server-addr: 127.0.0.1:8848
+        namespace: public
+        file-extension: yml
+  config:
+    import:
+      - optional:nacos:${spring.application.name}
+
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  supportMethodsArguments: true
+  params: count=countSql
+
+
+# MyBatis配置
+mybatis:
+  # 搜索指定包别名
+  typeAliasesPackage: group.litfish.litfishgroupquotations.entity
+  # 配置mapper的扫描，找到所有的mapper.xml映射文件
+  mapperLocations: classpath*:mapper/*Mapper.xml
+  # 加载全局的配置文件
+  configLocation: classpath:mybatis/mybatis-config.xml
+server:
+  port: 8080
+dubbo:
+  application:
+    name: dubbo-springboot-example
+  protocol:
+    name: dubbo
+    port: -1
+  registry:
+    address: naocs://127.0.0.1:8848

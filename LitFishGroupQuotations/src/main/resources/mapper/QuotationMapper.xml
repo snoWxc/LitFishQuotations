@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="group.litfish.litfishgroupquotations.mapper.QuotationMapper">
+
+    <resultMap id="Quotation" type="group.litfish.litfishgroupquotations.entity.Quotation">
+        <id property="id" column="id"/>
+        <result property="byWho" column="by_who"/>
+        <result property="content" column="content"/>
+        <result property="howIncredible" column="how_incredible"/>
+        <result property="date" column="create_date"/>
+    </resultMap>
+
+    <select id="getQuotationList" parameterType="group.litfish.litfishgroupquotations.entity.Quotation" resultMap="Quotation">
+        select id, by_who, content, how_incredible, create_date from quotation
+        <where>
+            <if test="byWho != null  and by_who != ''"> and by_who like concat('%', #{byWho}, '%')</if>
+        </where>
+        order by create_date desc
+    </select>
+</mapper>
