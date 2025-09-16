@@ -3,7 +3,7 @@ package group.litfish.litfishgroupquotations.service.impl;
 import group.litfish.litfishgroupquotations.entity.Quotation;
 import group.litfish.litfishgroupquotations.mapper.QuotationMapper;
 import group.litfish.litfishgroupquotations.service.QuotationService;
-import org.apache.dubbo.config.annotation.DubboService;
+
 import org.redisson.api.RLock;
 import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @Service
-@DubboService
 public class QuotationServiceImpl implements QuotationService {
     private final QuotationMapper quotationMapper;
     private final RedissonClient redissonClient;
@@ -25,6 +24,11 @@ public class QuotationServiceImpl implements QuotationService {
         this.redissonClient = redissonClient;
     }
 
+    /**
+     *
+     * @param quotation
+     * @return
+     */
     @Override
     public List<Quotation> getQuotationList(Quotation quotation) {
         RLock lock = redissonClient.getLock("newLock");

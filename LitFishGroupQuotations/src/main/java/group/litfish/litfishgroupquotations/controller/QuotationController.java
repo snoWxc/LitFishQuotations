@@ -3,7 +3,7 @@ package group.litfish.litfishgroupquotations.controller;
 import group.litfish.litfishgroupquotations.UtilsEntity.TableDataInfo;
 import group.litfish.litfishgroupquotations.entity.Quotation;
 import group.litfish.litfishgroupquotations.service.QuotationService;
-import org.apache.dubbo.config.annotation.DubboReference;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,7 +19,7 @@ public class QuotationController {
 //    @Autowired
 //    private QuotationService quotationService;
 
-    @DubboReference
+    @Autowired
     private QuotationService quotationService;
 
     @PostMapping("/getQuotation")
