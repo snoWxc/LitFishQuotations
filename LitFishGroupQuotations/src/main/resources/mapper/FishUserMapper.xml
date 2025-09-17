@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="group.litfish.litfishgroupquotations.mapper.FishUserMapper">
+
+    <resultMap id="Goods" type="group.litfish.litfishgroupquotations.entity.FishUser">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="age" column="age"/>
+    </resultMap>
+
+    <select id="getFishUserById" resultType="group.litfish.litfishgroupquotations.entity.FishUser" parameterType="long">
+        select id,name,age from fish_user where id = #{id}
+    </select>
+
+
+    <select id="getFishUserByName" resultType="group.litfish.litfishgroupquotations.entity.FishUser" parameterType="string">
+        select id,name,age from fish_user where name = #{name}
+    </select>
+
+</mapper>

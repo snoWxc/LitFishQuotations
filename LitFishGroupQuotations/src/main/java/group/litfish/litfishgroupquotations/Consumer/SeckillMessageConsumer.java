@@ -31,7 +31,7 @@ public class SeckillMessageConsumer {
 
         RLock userLock = redissonClient.getLock("seckill:userlock:" + userId);
         try{
-            if(userLock.tryLock(10,30, TimeUnit.MILLISECONDS)){
+            if(userLock.tryLock(10,-1, TimeUnit.MILLISECONDS)){
                 try {
                     RSet<Object> boughtUsers = redissonClient.getSet("seckill:users:" + goodsId);
 //                    if (boughtUsers.contains(userId)) {
